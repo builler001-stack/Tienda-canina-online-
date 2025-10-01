@@ -1,0 +1,466 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+/* Reset y Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fffaf5; /* Fondo más suave */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Animaciones */
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); } /* Ligeramente más sutil */
+    100% { transform: scale(1); }
+}
+
+@keyframes fadeInItem {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Layout General */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    animation: fadeInPage 0.8s ease-in-out;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(90deg, #ffe5d9 0%, #fff 50%, #fcd5ce 100%);
+    padding: 20px 0; /* Un poco menos de padding */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header .menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 32px;
+    color: #ff3c22;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 30px; /* Más espacio entre elementos del nav */
+}
+
+.navbar ul li a {
+    font-size: 18px;
+    color: #220303;
+    transition: color 0.3s ease, transform 0.3s ease;
+    position: relative;
+}
+
+.navbar ul li a:hover {
+    color: #ff3c22;
+    transform: translateY(-2px);
+}
+/* Subrayado al pasar el ratón */
+.navbar ul li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 2px;
+    background-color: #ff3c22;
+    transition: width 0.3s ease;
+}
+
+.navbar ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* Secciones de Contenido */
+section {
+    padding: 60px 0; /* Padding general para secciones */
+}
+
+section h2 {
+    text-align: center;
+    font-size: 36px;
+    color: #ff3c22;
+    margin-bottom: 40px;
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -10px;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 3px;
+    background-color: #fcd5ce;
+}
+
+/* Productos y Servicios Grid */
+.productos-grid, .servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsivo con min ancho de 280px */
+    gap: 30px; /* Espacio entre las tarjetas */
+}
+
+.producto {
+    background-color: #fff;
+    border: 1px solid #eee;
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px; /* Bordes más redondeados */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex; /* Para mejor alineación del contenido */
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.producto:hover {
+    transform: translateY(-8px); /* Efecto de elevación más pronunciado */
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.producto img {
+    max-width: 100%;
+    height: 200px; /* Altura fija para las imágenes */
+    object-fit: cover; /* Asegura que la imagen cubra el espacio sin distorsionarse */
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.producto h3 {
+    font-size: 22px;
+    color: #220303;
+    margin-bottom: 10px;
+}
+
+.producto p {
+    font-size: 18px;
+    color: #ff3c22;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* Botones */
+.btn-comprar, #vaciar-carrito, #mostrar-envio, #finalizar-compra, .contact-form button {
+    background-color: #ff3c22;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 8px; /* Bordes redondeados para botones */
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-comprar:hover, #vaciar-carrito:hover, #mostrar-envio:hover, #finalizar-compra:hover, .contact-form button:hover {
+    background-color: #e62e1c;
+    transform: translateY(-2px);
+}
+
+.btn-comprar:active, #vaciar-carrito:active, #mostrar-envio:active, #finalizar-compra:active, .contact-form button:active {
+    animation: pulse 0.3s ease;
+}
+
+.btn-eliminar {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 14px;
+}
+
+.btn-eliminar:hover {
+    background-color: #c0392b;
+}
+
+/* Carrito */
+.carrito {
+    background: #fff;
+    padding: 30px; /* Más padding */
+    border-radius: 15px; /* Más redondeado */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    max-width: 600px;
+    margin: 60px auto; /* Centrado y con margen superior */
+    text-align: center;
+}
+
+.carrito h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+    color: #ff3c22;
+}
+
+#carrito-items {
+    margin-bottom: 20px;
+    max-height: 300px; /* Limitar altura para scroll si hay muchos items */
+    overflow-y: auto;
+    padding-right: 10px; /* Espacio para la barra de scroll */
+}
+
+.carrito-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fdf6f3; /* Fondo más claro para los ítems */
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    animation: fadeInItem 0.4s ease-in-out;
+}
+
+.carrito-item img {
+    width: 70px; /* Imágenes un poco más grandes */
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 15px;
+}
+
+.carrito-item .info {
+    flex-grow: 1;
+    text-align: left;
+}
+.carrito-item .info h4 {
+    font-size: 18px;
+    color: #220303;
+    margin-bottom: 5px;
+}
+.carrito-item .info p {
+    font-size: 16px;
+    color: #666;
+}
+
+#total {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2ecc71; /* Color verde para el total */
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+#vaciar-carrito {
+    background-color: #e74c3c; /* Botón vaciar carrito rojo */
+}
+
+#vaciar-carrito:hover {
+    background-color: #c0392b;
+}
+
+/* Pago y Envío */
+.pago-container, .datos-cliente {
+    background-color: #fff;
+    padding: 30px;
+    margin-top: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 30px auto; /* Centrado */
+}
+
+.pago-container h3, .datos-cliente h3 {
+    margin-bottom: 20px;
+    color: #ff3c22;
+    text-align: center;
+    font-size: 28px;
+}
+
+.pago-container label, .datos-cliente label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.pago-container select,
+.datos-cliente input[type="text"],
+.datos-cliente input[type="tel"],
+.datos-cliente input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pago-container select:focus,
+.datos-cliente input:focus {
+    border-color: #ff3c22;
+    box-shadow: 0 0 5px rgba(255, 60, 34, 0.3);
+    outline: none;
+}
+
+.pago-container button#mostrar-envio {
+    background-color: #2ecc71; /* Verde para continuar con envío */
+    margin-top: 20px;
+    width: 100%;
+}
+
+.pago-container button#mostrar-envio:hover {
+    background-color: #27ae60;
+}
+
+#finalizar-compra {
+    background-color: #ff3c22; /* Rojo para finalizar compra */
+    margin-top: 30px;
+    width: 100%;
+}
+
+#finalizar-compra:hover {
+    background-color: #e62e1c;
+}
+
+
+#mensajePago {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ff3c22;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* Contacto */
+.contact-form {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.contact-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #333;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #ff3c22;
+    box-shadow: 0 0 5px rgba(255, 60, 34, 0.3);
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.contact-form button[type="submit"] {
+    background-color: #ff3c22;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 30px;
+    background-color: #fcd5ce;
+    margin-top: 60px; /* Margen superior para separarlo del contenido */
+    color: #555;
+    font-size: 15px;
+}
+
+/* Clases para mostrar/ocultar con JS */
+.oculto {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding-top: 0; /* Asegurarse de que el padding también se oculte */
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    transition: max-height 0.6s ease-out, opacity 0.6s ease-out, padding 0.6s ease-out, margin 0.6s ease-out;
+}
+
+.visible {
+    max-height: 800px; /* Suficiente para la mayoría de los formularios */
+    opacity: 1;
+    padding-top: 30px; /* Restaurar padding */
+    padding-bottom: 30px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    transition: max-height 0.8s ease-in, opacity 0.8s ease-in, padding 0.8s ease-in, margin 0.8s ease-in;
+}
+
+/* Media Queries para Responsividad */
+@media (max-width: 768px) {
+    .header .menu {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .navbar ul li a {
+        font-size: 16px;
+    }
+
+    section h2 {
+        font-size: 30px;
+    }
+
+    .productos-grid, .servicios-grid {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+
+    .carrito, .pago-container, .datos-cliente, .contact-form {
+        margin: 30px 15px;
+        padding: 20px;
+    }
+}
